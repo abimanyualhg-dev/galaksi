@@ -116,7 +116,7 @@ updateTimer();
     const gl = canvas.getContext("webgl", {
 
         alpha: true,
-        premultipliedAlpha: false,
+        premultipliedAlpha: true,
         antialias: false,
         depth: false
 
@@ -425,14 +425,14 @@ updateTimer();
                 );
 
 
-                /* FINAL OUTPUT */
-
-                gl_FragColor = vec4(
-
-                    gold,
-                    min(alpha,.48)
-
-                );
+                  /* FINAL OUTPUT */
+                  
+                  float finalAlpha = clamp(alpha, 0.0, 0.48);
+                  
+                  gl_FragColor = vec4(
+                      gold * finalAlpha,
+                      finalAlpha
+                  );
 
             }
 
